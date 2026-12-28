@@ -42,6 +42,16 @@
       { id: "clay", body: "#D9A98D", shade: "#BE886C", accent: "#33201A" },
       { id: "sage", body: "#C9D4B4", shade: "#AAB791", accent: "#26301C" },
       { id: "bubblegum", body: "#F5BFD4", shade: "#E29DBA", accent: "#3B1F2B" },
+      { id: "slate", body: "#5C6470", shade: "#434A54", accent: "#EDE7DA" },
+      { id: "sand", body: "#D9C6A5", shade: "#B7A280", accent: "#2C2418" },
+    ],
+    boring: [
+      { id: "midnight", body: "#1D2230", shade: "#2E3648", accent: "#E8DCC6" },
+      { id: "dusk", body: "#4A3B5C", shade: "#6B557F", accent: "#F0E3C8" },
+      { id: "clay", body: "#B4633F", shade: "#D08A5F", accent: "#20150E" },
+      { id: "sage", body: "#7C9B72", shade: "#9DBB91", accent: "#14200F" },
+      { id: "rose", body: "#C77B8B", shade: "#E0A2AE", accent: "#2A1116" },
+      { id: "ocean", body: "#2E6B7A", shade: "#46909F", accent: "#EAF4F2" },
     ],
   };
 
@@ -51,6 +61,10 @@
       { id: "bean", label: "Bean" },
       { id: "pebble", label: "Pebble" },
       { id: "cloud", label: "Cloud" },
+    ],
+    boring: [
+      { id: "marble", label: "Marble" },
+      { id: "beam", label: "Beam" },
     ],
   };
 
@@ -107,11 +121,14 @@
     {
       id: "boring",
       label: "Boring avatars",
-      hint: "geometric face",
-      status: "pending",
+      hint: "marble, beam",
+      status: "wired",
       credit: "boringdesigners/boring-avatars (MIT)",
       licence: "MIT",
-      reason: "Pending: porting the six variants into the draw contract.",
+      note: "Marble and Beam ported from their components; their palette drives the colours.",
+      shapes: SHAPES.boring,
+      palettes: PALETTES.boring,
+      draw: drawBoring,
     },
     {
       id: "beanheads",
@@ -554,6 +571,201 @@
   }
 
   /* ------------------------------------------------------------------ *
+   * Family: boring avatars
+   * Ported from boringdesigners/boring-avatars (MIT), components
+   * avatar-marble.tsx and avatar-beam.tsx, and its utilities.ts. Their 80x80
+   * and 36x36 spaces are scaled into our 240x240 canvas; the eight states and
+   * the exports are ours.
+   * ------------------------------------------------------------------ */
+
+  function bHash(name) {
+    var h = 0;
+    for (var i = 0; i < name.length; i++) {
+      h = (h << 5) - h + name.charCodeAt(i);
+      h = h & h;
+    }
+    return Math.abs(h);
+  }
+
+  function bDigit(number, ntn) {
+    return Math.floor((number / Math.pow(10, ntn)) % 10);
+  }
+
+  function bBool(number, ntn) {
+    return bDigit(number, ntn) % 2 === 0;
+  }
+
+  function bUnit(number, range, index) {
+    var value = number % range;
+    if (index && bDigit(number, index) % 2 === 0) return -value;
+    return value;
+  }
+
+  function bColour(number, colours, range) {
+    return colours[number % range];
+  }
+
+  function bContrast(hex) {
+    var h = hex.charAt(0) === "#" ? hex.slice(1) : hex;
+    var r = parseInt(h.substr(0, 2), 16);
+    var g = parseInt(h.substr(2, 2), 16);
+    var b = parseInt(h.substr(4, 2), 16);
+    var yiq = (r * 299 + g * 587 + b * 114) / 1000;
+    return yiq >= 128 ? "#000000" : "#FFFFFF";
+  }
+
+  function drawBoring(cfg, pal, p, id) {
+    var colours = [pal.body, pal.shade, pal.accent];
+    var seed = bHash(cfg.color + "|" + cfg.shape);
+    var motion =
+      '<g transform="translate(' +
+      round(120 + p.dx) +
+      "," +
+      round(120 + p.dy) +
+      ") rotate(" +
+      round(p.tilt) +
+      ") scale(" +
+      round(p.breath) +
+      ')">';
+    var s = motion;
+
+    if (cfg.shape === "beam") {
+      var wrapper = bColour(seed, colours, 3);
+      var face = bContrast(wrapper);
+      var back = bColour(seed + 13, colours, 3);
+      var preX = bUnit(seed, 10, 1);
+      var wtx = preX < 5 ? preX + 4 : preX;
+      var preY = bUnit(seed, 10, 2);
+      var wty = preY < 5 ? preY + 4 : preY;
+      var wRot = bUnit(seed, 360);
+      var wScale = 1 + bUnit(seed, 3) / 10;
+      var mouthOpen = bBool(seed, 2);
+      var isCircle = bBool(seed, 1);
+      var eyeSpread = bUnit(seed, 5);
+      var mouthSpread = bUnit(seed, 3);
+      var faceRot = bUnit(seed, 10, 3);
+      var ftx = wtx > 6 ? wtx / 2 : bUnit(seed, 8, 1);
+      var fty = wty > 6 ? wty / 2 : bUnit(seed, 7, 2);
+      var open = 1 - clamp(p.blink, 0, 1) * 0.85;
+      s += '<g transform="scale(6.6667)">';
+      s += '<clipPath id="c-' + id + '"><rect width="36" height="36" rx="72"/></clipPath>';
+      s += '<g clip-path="url(#c-' + id + ')">';
+      s += '<rect width="36" height="36" fill="' + back + '"/>';
+      s +=
+        '<rect width="36" height="36" rx="' +
+        (isCircle ? 36 : 6) +
+        '" fill="' +
+        wrapper +
+        '" transform="translate(' +
+        round(wtx) +
+        " " +
+        round(wty) +
+        ") rotate(" +
+        round(wRot) +
+        " 18 18) scale(" +
+        round(wScale) +
+        ')"/>';
+      s +=
+        '<g transform="translate(' +
+        round(ftx) +
+        " " +
+        round(fty) +
+        ") rotate(" +
+        round(faceRot) +
+        " 18 18) scale(1," +
+        round(open) +
+        ')">';
+      if (mouthOpen) {
+        s +=
+          '<path d="M15 ' +
+          round(19 + mouthSpread) +
+          'c2 1 4 1 6 0" stroke="' +
+          face +
+          '" fill="none" stroke-linecap="round" stroke-width="1"/>';
+      } else {
+        s +=
+          '<path d="M13,' + round(19 + mouthSpread) + ' a1,0.75 0 0,0 10,0" fill="' + face + '"/>';
+      }
+      s +=
+        '<rect x="' +
+        round(14 - eyeSpread) +
+        '" y="14" width="1.5" height="2" rx="1" fill="' +
+        face +
+        '"/>';
+      s +=
+        '<rect x="' +
+        round(20 + eyeSpread) +
+        '" y="14" width="1.5" height="2" rx="1" fill="' +
+        face +
+        '"/>';
+      s += "</g></g></g>";
+    } else {
+      var props = [];
+      for (var i = 0; i < 3; i++) {
+        props.push({
+          colour: bColour(seed + i, colours, 3),
+          tx: bUnit(seed * (i + 1), 8, 1),
+          ty: bUnit(seed * (i + 1), 8, 2),
+          scale: 1.2 + bUnit(seed * (i + 1), 4) / 10,
+          rotate: bUnit(seed * (i + 1), 360, 1),
+        });
+      }
+      s += '<g transform="scale(3)">';
+      s += '<clipPath id="c-' + id + '"><rect width="80" height="80" rx="160"/></clipPath>';
+      s +=
+        '<filter id="f-' +
+        id +
+        '" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="7"/></filter>';
+      s += '<g clip-path="url(#c-' + id + ')">';
+      s += '<rect width="80" height="80" fill="' + props[0].colour + '"/>';
+      s +=
+        '<path d="M32.414 59.35L50.376 70.5H72.5v-71H33.728L26.5 13.381l19.057 27.08L32.414 59.35z" fill="' +
+        props[1].colour +
+        '" filter="url(#f-' +
+        id +
+        ')" transform="translate(' +
+        round(props[1].tx) +
+        " " +
+        round(props[1].ty) +
+        ") rotate(" +
+        round(props[1].rotate) +
+        " 40 40) scale(" +
+        round(props[1].scale) +
+        ')"/>';
+      s +=
+        '<path d="M22.216 24L0 46.75l14.108 38.129L78 86l-3.081-59.276-22.378 4.005 12.972 20.186-23.35 27.395L22.215 24z" fill="' +
+        props[2].colour +
+        '" filter="url(#f-' +
+        id +
+        ')" transform="translate(' +
+        round(props[2].tx) +
+        " " +
+        round(props[2].ty) +
+        ") rotate(" +
+        round(props[2].rotate) +
+        " 40 40) scale(" +
+        round(props[2].scale) +
+        ')"/>';
+      s += "</g></g>";
+    }
+    s += "</g>";
+    if (p.tint > 0) {
+      s +=
+        '<circle cx="120" cy="120" r="96" fill="#E24A3B" opacity="' + round(p.tint * 0.22) + '"/>';
+    }
+    if (p.scan >= 0) {
+      var sy = 40 + p.scan * 160;
+      s +=
+        '<rect x="44" y="' +
+        round(sy) +
+        '" width="152" height="16" fill="url(#g-' +
+        id +
+        '-scan)" opacity="0.5"/>';
+    }
+    return s;
+  }
+
+  /* ------------------------------------------------------------------ *
    * Family: blob (neutral default)
    * ------------------------------------------------------------------ */
 
@@ -816,7 +1028,8 @@
     if (bg === "light") s += '<rect width="240" height="240" fill="#F7F4EE"/>';
     if (bg === "dark") s += '<rect width="240" height="240" fill="#0E1013"/>';
     s += stateBack(c, pal, p, t);
-    s += drawBlob(c, pal, p, id);
+    if (c.family === "boring") s += drawBoring(c, pal, p, id);
+    else s += drawBlob(c, pal, p, id);
     s += progressArc(p, pal, 106);
     s += stateFront(c, pal, p, t);
     s += "</svg>";

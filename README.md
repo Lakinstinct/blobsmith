@@ -7,7 +7,7 @@ network calls, no runtime dependencies.
 Live page: **https://blobsmith.pages.dev/** (the same page also answers at `/mascot/`)
 
 - Eight agent states, switchable from code: idle, listening, thinking, working, done, error, sleeping, celebrating
-- Families come from open-source repos, each with its own credit and licence. The **blob** family (Blob Atelier, MIT) is wired; DiceBear, Avataaars, Boring avatars, Beanheads and Puffies are listed on the page as pending with the reason
+- Families come from open-source repos, each with its own credit and licence. **blob** (Blob Atelier, MIT) and **boring** (boring-avatars, MIT: marble and beam) are wired; DiceBear, Avataaars, Beanheads and Puffies are listed on the page as pending with the reason
 - Export to SVG, PNG with transparency, GIF (3.2 s loop, transparent) and WebM
 - Every design is a link: the whole config lives in the URL hash
 - Randomize only walks a curated list, so it never lands on a combination that looks wrong
