@@ -62,10 +62,7 @@
       { id: "pebble", label: "Pebble" },
       { id: "cloud", label: "Cloud" },
     ],
-    boring: [
-      { id: "marble", label: "Marble" },
-      { id: "beam", label: "Beam" },
-    ],
+    boring: [{ id: "beam", label: "Beam" }],
   };
 
   /* Curated pairs: randomize only walks this list, so every result is a
@@ -121,11 +118,11 @@
     {
       id: "boring",
       label: "Boring avatars",
-      hint: "marble, beam",
+      hint: "beam",
       status: "wired",
       credit: "boringdesigners/boring-avatars (MIT)",
       licence: "MIT",
-      note: "Marble and Beam ported from their components; their palette drives the colours.",
+      note: "Beam ported from their component; their palette drives the colours. Marble follows once its blur and clip behave in the export path.",
       shapes: SHAPES.boring,
       palettes: PALETTES.boring,
       draw: drawBoring,
@@ -648,23 +645,35 @@
       var fty = wty > 6 ? wty / 2 : bUnit(seed, 7, 2);
       var open = 1 - clamp(p.blink, 0, 1) * 0.85;
       s += '<g transform="scale(6.6667)">';
-      s += '<clipPath id="c-' + id + '"><rect width="36" height="36" rx="72"/></clipPath>';
-      s += '<g clip-path="url(#c-' + id + ')">';
-      s += '<rect width="36" height="36" fill="' + back + '"/>';
-      s +=
-        '<rect width="36" height="36" rx="' +
-        (isCircle ? 36 : 6) +
-        '" fill="' +
-        wrapper +
-        '" transform="translate(' +
-        round(wtx) +
-        " " +
-        round(wty) +
-        ") rotate(" +
-        round(wRot) +
-        " 18 18) scale(" +
-        round(wScale) +
-        ')"/>';
+      if (isCircle) {
+        s += '<circle cx="18" cy="18" r="18" fill="' + back + '"/>';
+        s +=
+          '<circle cx="' +
+          round(18 + wtx) +
+          '" cy="' +
+          round(18 + wty) +
+          '" r="' +
+          round(18 * wScale) +
+          '" fill="' +
+          wrapper +
+          '"/>';
+      } else {
+        s += '<rect width="36" height="36" rx="6" fill="' + back + '"/>';
+        s +=
+          '<rect x="' +
+          round(wtx) +
+          '" y="' +
+          round(wty) +
+          '" width="36" height="36" rx="6" fill="' +
+          wrapper +
+          '" transform="translate(' +
+          round(wtx) +
+          " " +
+          round(wty) +
+          ") rotate(" +
+          round(wRot) +
+          ' 18 18)"/>';
+      }
       s +=
         '<g transform="translate(' +
         round(ftx) +
@@ -698,7 +707,7 @@
         '" y="14" width="1.5" height="2" rx="1" fill="' +
         face +
         '"/>';
-      s += "</g></g></g>";
+      s += "</g></g>";
     } else {
       var props = [];
       for (var i = 0; i < 3; i++) {
