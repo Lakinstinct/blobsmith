@@ -1,13 +1,13 @@
-# KStudio Mascot
+# Blobsmith
 
 An offline avatar maker that designs a small animated mascot for agent UIs, and a drop-in
 web component that puts the same mascot in any page. One HTML file, no CDN, no fonts, no
 network calls, no runtime dependencies.
 
-Live page: **https://kstudiomascot.pages.dev/** (the same page also answers at `/mascot/`)
+Live page: **https://blobsmith.pages.dev/** (the same page also answers at `/mascot/`)
 
 - Eight agent states, switchable from code: idle, listening, thinking, working, done, error, sleeping, celebrating
-- Three character families: a plain **blob** set (neutral default), a **lens** family for KStudio work, and an **oil lamp** family for the temple work
+- Three character families: a plain **blob** set (neutral default), a **lens** family for camera and imaging tools, and an **oil lamp** family for quiet, warm work
 - Export to SVG, PNG with transparency, GIF (3.2 s loop, transparent) and WebM
 - Every design is a link: the whole config lives in the URL hash
 - Randomize only walks a curated list, so it never lands on a combination that looks wrong
@@ -16,9 +16,9 @@ Live page: **https://kstudiomascot.pages.dev/** (the same page also answers at `
 ## Use it in a page
 
 ```html
-<script src="https://kstudiomascot.pages.dev/mascot.js"></script>
+<script src="https://blobsmith.pages.dev/mascot.js"></script>
 
-<kstudio-mascot
+<blobsmith-mascot
   family="lens"
   shape="prime"
   color="graphite"
@@ -27,7 +27,7 @@ Live page: **https://kstudiomascot.pages.dev/** (the same page also answers at `
   state="working"
   progress="0.42"
   style="width:220px;height:220px"
-></kstudio-mascot>
+></blobsmith-mascot>
 ```
 
 The component is one file with no imports. It works from `file://` as well as over HTTP.
@@ -35,7 +35,7 @@ The component is one file with no imports. It works from `file://` as well as ov
 ### Drive it from real work
 
 ```js
-const m = document.querySelector("kstudio-mascot");
+const m = document.querySelector("blobsmith-mascot");
 
 m.setState("thinking"); // a model is loading
 m.setState("working"); // tiles are processing
@@ -125,4 +125,4 @@ the idea of a single-file mascot maker with eight agent states, a URL-hash desig
 embeddable component. The geometry, palettes, states, motion, encoder and code here are our
 own; no art or code was copied from it.
 
-MIT licensed. Built by KStudio Labs.
+MIT licensed.

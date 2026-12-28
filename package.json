@@ -1,8 +1,8 @@
 {
-  "name": "kstudio-mascot",
+  "name": "blobsmith",
   "version": "1.0.0",
   "private": true,
-  "description": "Offline avatar maker and drop-in <kstudio-mascot> web component: eight agent states, SVG/PNG/GIF/WebM export, no network.",
+  "description": "Offline mascot maker and drop-in <blobsmith-mascot> web component: eight agent states, SVG/PNG/GIF/WebM export, no network.",
   "license": "MIT",
   "type": "module",
   "scripts": {

@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import "../src/mascot.js";
-const api = globalThis.KStudioMascot;
+const api = globalThis.Blobsmith;
 
 test("every family, shape and state renders a self-contained SVG frame", () => {
   const families = Object.keys(api.shapes);

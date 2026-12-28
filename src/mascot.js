@@ -1,6 +1,6 @@
 /*!
- * kstudio-mascot 1.0.0 - offline mascot component and avatar maker
- * MIT (c) 2026 Lakshan / KStudio Labs
+ * blobsmith 1.0.0 - offline mascot component and avatar maker
+ * MIT (c) 2026 Lakshan / Blobsmith contributors
  * Built from scratch. No network, no CDN, no dependencies.
  * Inspired by the idea of an animated agent mascot (blob-atelier, MIT, victoriawu-77);
  * the artwork, geometry, states and code here are our own.
@@ -637,7 +637,7 @@
   }
 
   /* ------------------------------------------------------------------ *
-   * Family: lens (KStudio)
+   * Family: lens
    * ------------------------------------------------------------------ */
 
   function drawLens(cfg, pal, p, id) {
@@ -766,7 +766,7 @@
   }
 
   /* ------------------------------------------------------------------ *
-   * Family: lamp (temple work)
+   * Family: lamp
    * ------------------------------------------------------------------ */
 
   function drawLamp(cfg, pal, p, id) {
@@ -1090,7 +1090,7 @@
 
   var HTMLElementBase = typeof HTMLElement !== "undefined" ? HTMLElement : class {};
 
-  class KStudioMascot extends HTMLElementBase {
+  class Blobsmith extends HTMLElementBase {
     static get observedAttributes() {
       return ATTRS;
     }
@@ -1248,8 +1248,8 @@
     states: STATES,
     families: [
       { id: "blob", label: "Blob", hint: "neutral default" },
-      { id: "lens", label: "Lens", hint: "KStudio" },
-      { id: "lamp", label: "Lamp", hint: "temple" },
+      { id: "lens", label: "Lens", hint: "camera lens" },
+      { id: "lamp", label: "Lamp", hint: "oil lamp" },
     ],
     shapes: SHAPES,
     palettes: PALETTES,
@@ -1261,13 +1261,13 @@
     svgToCanvas: svgToCanvas,
     normalise: normalise,
     palette: palette,
-    KStudioMascot: KStudioMascot,
+    Blobsmith: Blobsmith,
   };
 
-  if (typeof customElements !== "undefined" && !customElements.get("kstudio-mascot")) {
-    customElements.define("kstudio-mascot", KStudioMascot);
+  if (typeof customElements !== "undefined" && !customElements.get("blobsmith-mascot")) {
+    customElements.define("blobsmith-mascot", Blobsmith);
   }
 
-  root.KStudioMascot = api;
+  root.Blobsmith = api;
   if (typeof module !== "undefined" && module.exports) module.exports = api;
 })(typeof window !== "undefined" ? window : globalThis);

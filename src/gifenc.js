@@ -1,6 +1,6 @@
 /*!
- * kgif 1.0.0 - a small GIF89a encoder (LZW + palette), MIT (c) 2026 KStudio Labs
- * Written for kstudio-mascot so GIF export works offline with no dependencies.
+ * kgif 1.0.0 - a small GIF89a encoder (LZW + palette), MIT (c) 2026 Blobsmith contributors
+ * Written for blobsmith so GIF export works offline with no dependencies.
  */
 (function (root) {
   "use strict";

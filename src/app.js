@@ -1,11 +1,11 @@
 /*!
- * kstudio-mascot maker - page logic
- * MIT (c) 2026 Lakshan / KStudio Labs
+ * blobsmith maker - page logic
+ * MIT (c) 2026 Lakshan / Blobsmith contributors
  */
 (function () {
   "use strict";
 
-  var api = window.KStudioMascot;
+  var api = window.Blobsmith;
   var KGif = window.KGif;
   var mascot = document.getElementById("mascot");
   var stage = document.getElementById("stage");
@@ -218,7 +218,7 @@
       cfg.state +
       (progressOn ? " / " + Math.round((cfg.progress || 0) * 100) + "%" : "");
     embedEl.textContent =
-      '<kstudio-mascot family="' +
+      '<blobsmith-mascot family="' +
       cfg.family +
       '" shape="' +
       cfg.shape +
@@ -230,7 +230,7 @@
       cfg.finish +
       '" state="' +
       cfg.state +
-      '"></kstudio-mascot>';
+      '"></blobsmith-mascot>';
     writeHash();
   }
 
@@ -318,7 +318,7 @@
     var size = Number(document.getElementById("size").value);
     var svg = mascot.toSVGString(size);
     var blob = new Blob([svg], { type: "image/svg+xml;charset=utf-8" });
-    var name = "kstudio-mascot-" + cfg.family + "-" + cfg.shape + "-" + stamp() + ".svg";
+    var name = "blobsmith-" + cfg.family + "-" + cfg.shape + "-" + stamp() + ".svg";
     download(blob, name);
     addShot(
       "svg",
@@ -335,7 +335,7 @@
     mascot
       .toPNGBlob(size)
       .then(function (blob) {
-        var name = "kstudio-mascot-" + cfg.family + "-" + cfg.shape + "-" + stamp() + ".png";
+        var name = "blobsmith-" + cfg.family + "-" + cfg.shape + "-" + stamp() + ".png";
         var url = download(blob, name);
         addShot("png", name, url, Math.round(blob.size / 1024));
         setStatus(
@@ -371,7 +371,7 @@
         setStatus("GIF: encoding " + total + " frames...");
         var bytes = KGif.encode({ width: px, height: px, frames: list, delayMs: 1000 / fps });
         var blob = new Blob([bytes], { type: "image/gif" });
-        var name = "kstudio-mascot-" + cfg.family + "-" + cfg.shape + "-" + stamp() + ".gif";
+        var name = "blobsmith-" + cfg.family + "-" + cfg.shape + "-" + stamp() + ".gif";
         var url = download(blob, name);
         addShot("gif", name, url, Math.round(blob.size / 1024));
         setStatus(
@@ -452,7 +452,7 @@
           })
           .then(function () {
             var blob = new Blob(chunks, { type: "video/webm" });
-            var name = "kstudio-mascot-" + cfg.family + "-" + cfg.shape + "-" + stamp() + ".webm";
+            var name = "blobsmith-" + cfg.family + "-" + cfg.shape + "-" + stamp() + ".webm";
             var url = download(blob, name);
             addShot("webm", name, url, Math.round(blob.size / 1024));
             setStatus(
@@ -605,7 +605,7 @@
 
   document.getElementById("copy-js").addEventListener("click", function () {
     var code =
-      "const m = document.querySelector('kstudio-mascot');\n" +
+      "const m = document.querySelector('blobsmith-mascot');\n" +
       "m.setState('working');\n" +
       "m.setProgress(0.42);\n" +
       'm.addEventListener("poke", () => m.setState("celebrating"));';
@@ -633,7 +633,7 @@
     var next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
     document.documentElement.dataset.theme = next;
     try {
-      localStorage.setItem("ks-mascot-theme", next);
+      localStorage.setItem("blobsmith-theme", next);
     } catch {
       /* private mode: the toggle still works for this visit */
     }
@@ -647,7 +647,7 @@
   });
 
   try {
-    var saved = localStorage.getItem("ks-mascot-theme");
+    var saved = localStorage.getItem("blobsmith-theme");
     if (saved === "light" || saved === "dark") document.documentElement.dataset.theme = saved;
   } catch {
     /* ignore */
