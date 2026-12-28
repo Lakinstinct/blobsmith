@@ -644,7 +644,12 @@
       var ftx = wtx > 6 ? wtx / 2 : bUnit(seed, 8, 1);
       var fty = wty > 6 ? wty / 2 : bUnit(seed, 7, 2);
       var open = 1 - clamp(p.blink, 0, 1) * 0.85;
-      s += '<g transform="scale(6.6667)">';
+      s +=
+        '<g transform="scale(6.6667)"><g transform="translate(' +
+        round(-wtx / 2) +
+        " " +
+        round(-wty / 2) +
+        ') scale(0.94)">';
       if (isCircle) {
         s += '<circle cx="18" cy="18" r="18" fill="' + back + '"/>';
         s +=
@@ -707,7 +712,7 @@
         '" y="14" width="1.5" height="2" rx="1" fill="' +
         face +
         '"/>';
-      s += "</g></g>";
+      s += "</g></g></g>";
     } else {
       var props = [];
       for (var i = 0; i < 3; i++) {
@@ -755,7 +760,7 @@
         " 40 40) scale(" +
         round(props[2].scale) +
         ')"/>';
-      s += "</g></g>";
+      s += "</g></g></g>";
     }
     s += "</g>";
     if (p.tint > 0) {
