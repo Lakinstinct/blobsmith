@@ -50,3 +50,13 @@ metadata and file tree were read; anything marked unverified has not been run.
    SVG export falls back to a single raster frame embedded in the SVG, and the UI says so.
 5. No family may fetch anything at runtime. The test suite gains one check per family: a
    frame renders, it has no remote reference, and every state produces different markup.
+
+## Round 1 result
+
+- Wired: `blob` (Blob Atelier, MIT) and `boring` (boring-avatars, MIT) with the Beam variant.
+  Marble is held back: its Gaussian blur and rounded clip do not survive the SVG-to-canvas
+  export path yet, and a broken family is worse than a pending one.
+- Listed as pending on the page, with licence and reason: DiceBear, Avataaars, Beanheads,
+  Puffies 3D.
+- Removed: the lens and oil-lamp families. They were invented, not from a repo, so they do
+  not belong in a maker whose families are all open-source sets with credits.
