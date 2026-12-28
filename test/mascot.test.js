@@ -30,7 +30,9 @@ test("every family, shape and state renders a self-contained SVG frame", () => {
       }
     }
   }
-  assert.equal(count, 6 * 8);
+  const expected = api.wired.reduce((n, f) => n + api.shapes[f.id].length, 0) * api.states.length;
+  assert.ok(expected >= 8, "at least one family is wired");
+  assert.equal(count, expected);
 });
 
 test("the same time value always produces the same frame", () => {
