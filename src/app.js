@@ -83,7 +83,7 @@
   function renderFamilies() {
     var host = document.getElementById("family-tabs");
     host.textContent = "";
-    api.families.forEach(function (f) {
+    api.wired.forEach(function (f) {
       host.appendChild(
         button(f.label, cfg.family === f.id, function () {
           var ids = api.shapes[f.id].map(function (s) {
@@ -206,7 +206,7 @@
     progressInput.value = String(Math.round((cfg.progress == null ? 0 : cfg.progress) * 100));
     progressOut.textContent = progressOn ? Math.round((cfg.progress || 0) * 100) + "%" : "off";
     var familyLabel = "Blob";
-    api.families.forEach(function (f) {
+    api.wired.forEach(function (f) {
       if (f.id === cfg.family) familyLabel = f.label;
     });
     stageLabel.innerHTML =
@@ -234,6 +234,29 @@
     writeHash();
   }
 
+  function renderPending() {
+    var host = document.getElementById("pending");
+    if (!host) return;
+    host.textContent = "";
+    api.families.forEach(function (f) {
+      if (f.status === "wired") return;
+      var row = document.createElement("div");
+      row.className = "pending-row";
+      var title = document.createElement("b");
+      title.textContent = f.label + " - " + f.credit;
+      var licence = document.createElement("span");
+      licence.className = "pending-meta";
+      licence.textContent = "Licence: " + f.licence;
+      var reason = document.createElement("span");
+      reason.className = "pending-meta";
+      reason.textContent = f.reason;
+      row.appendChild(title);
+      row.appendChild(licence);
+      row.appendChild(reason);
+      host.appendChild(row);
+    });
+  }
+
   function renderAll() {
     cfg = api.normalise(cfg);
     renderFamilies();
@@ -242,6 +265,7 @@
     renderEyes();
     renderFinishes();
     renderStates();
+    renderPending();
     applyConfig();
   }
 

@@ -4,7 +4,7 @@ import "../src/mascot.js";
 const api = globalThis.Blobsmith;
 
 test("every family, shape and state renders a self-contained SVG frame", () => {
-  const families = Object.keys(api.shapes);
+  const families = api.wired.map((f) => f.id);
   let count = 0;
   for (const family of families) {
     for (const shape of api.shapes[family]) {
@@ -30,7 +30,7 @@ test("every family, shape and state renders a self-contained SVG frame", () => {
       }
     }
   }
-  assert.equal(count, 10 * 8);
+  assert.equal(count, 4 * 8);
 });
 
 test("the same time value always produces the same frame", () => {
@@ -76,5 +76,5 @@ test("curated combinations are all valid and inside their own family", () => {
     assert.ok(api.eyes.includes(c.eyes));
     assert.ok(api.finishes.includes(c.finish));
   }
-  assert.ok(api.curated.length >= 20);
+  assert.ok(api.curated.length >= 8);
 });

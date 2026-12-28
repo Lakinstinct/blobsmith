@@ -43,26 +43,6 @@
       { id: "sage", body: "#C9D4B4", shade: "#AAB791", accent: "#26301C" },
       { id: "bubblegum", body: "#F5BFD4", shade: "#E29DBA", accent: "#3B1F2B" },
     ],
-    lens: [
-      { id: "graphite", body: "#2E333A", shade: "#1B1F24", accent: "#8FD3FF" },
-      { id: "ink", body: "#1A1D22", shade: "#0D0F12", accent: "#F2C46B" },
-      { id: "brass", body: "#B98A45", shade: "#8C652F", accent: "#FFF0C9" },
-      { id: "teal", body: "#2C5F63", shade: "#1D4346", accent: "#9EF0E4" },
-      { id: "cobalt", body: "#2E4F8F", shade: "#1E3668", accent: "#BFD8FF" },
-      { id: "copper", body: "#9C5B3C", shade: "#743F27", accent: "#FFD9B0" },
-      { id: "sand", body: "#C8B394", shade: "#A08B6E", accent: "#3A2E20" },
-      { id: "olive", body: "#5C6338", shade: "#414627", accent: "#E8F0B8" },
-      { id: "wine", body: "#5B2A38", shade: "#3D1A24", accent: "#FFC7D2" },
-    ],
-    lamp: [
-      { id: "brass", body: "#C79A4F", shade: "#9A7332", accent: "#FFD98A" },
-      { id: "copper", body: "#B26A45", shade: "#8A4C2E", accent: "#FFD3A8" },
-      { id: "terracotta", body: "#C46F4F", shade: "#9A5138", accent: "#FFE0B8" },
-      { id: "sand", body: "#D8C6A5", shade: "#B29F7C", accent: "#FFE9BE" },
-      { id: "olive", body: "#6B7040", shade: "#4C502C", accent: "#FFF2B8" },
-      { id: "ink", body: "#24262B", shade: "#141518", accent: "#FFC773" },
-      { id: "rose", body: "#C88A86", shade: "#A46A66", accent: "#FFE3D2" },
-    ],
   };
 
   var SHAPES = {
@@ -71,16 +51,6 @@
       { id: "bean", label: "Bean" },
       { id: "pebble", label: "Pebble" },
       { id: "cloud", label: "Cloud" },
-    ],
-    lens: [
-      { id: "prime", label: "Prime" },
-      { id: "zoom", label: "Zoom" },
-      { id: "macro", label: "Macro" },
-    ],
-    lamp: [
-      { id: "diya", label: "Diya" },
-      { id: "deepam", label: "Deepam" },
-      { id: "vilakku", label: "Vilakku" },
     ],
   };
 
@@ -96,23 +66,84 @@
     { family: "blob", shape: "pebble", color: "clay", eyes: "dot", finish: "clay" },
     { family: "blob", shape: "cloud", color: "sage", eyes: "ring", finish: "gloss" },
     { family: "blob", shape: "mochi", color: "bubblegum", eyes: "capsule", finish: "glass" },
-    { family: "lens", shape: "prime", color: "graphite", eyes: "ring", finish: "gloss" },
-    { family: "lens", shape: "zoom", color: "ink", eyes: "ring", finish: "matte" },
-    { family: "lens", shape: "macro", color: "brass", eyes: "dot", finish: "gloss" },
-    { family: "lens", shape: "prime", color: "teal", eyes: "ring", finish: "glass" },
-    { family: "lens", shape: "zoom", color: "cobalt", eyes: "ring", finish: "gloss" },
-    { family: "lens", shape: "macro", color: "copper", eyes: "dot", finish: "matte" },
-    { family: "lens", shape: "prime", color: "sand", eyes: "capsule", finish: "clay" },
-    { family: "lens", shape: "zoom", color: "olive", eyes: "ring", finish: "matte" },
-    { family: "lens", shape: "macro", color: "wine", eyes: "dot", finish: "glass" },
-    { family: "lamp", shape: "diya", color: "terracotta", eyes: "dot", finish: "clay" },
-    { family: "lamp", shape: "deepam", color: "brass", eyes: "dot", finish: "gloss" },
-    { family: "lamp", shape: "vilakku", color: "copper", eyes: "ring", finish: "gloss" },
-    { family: "lamp", shape: "diya", color: "sand", eyes: "capsule", finish: "matte" },
-    { family: "lamp", shape: "deepam", color: "olive", eyes: "dot", finish: "clay" },
-    { family: "lamp", shape: "vilakku", color: "ink", eyes: "dot", finish: "gloss" },
-    { family: "lamp", shape: "diya", color: "rose", eyes: "ring", finish: "glass" },
   ];
+
+  /* Every family is a repo with a licence and a credit. Nothing here is
+     invented: a family that is not cleared yet is listed as pending with the
+     reason, not hidden and not shipped. */
+  var FAMILIES = [
+    {
+      id: "blob",
+      label: "Blob",
+      hint: "soft blob",
+      status: "wired",
+      credit: "Blob Atelier (MIT, victoriawu-77)",
+      licence: "MIT",
+      note: "Shape language and state idea from Blob Atelier; geometry and code here are our own.",
+      shapes: SHAPES.blob,
+      palettes: PALETTES.blob,
+      draw: drawBlob,
+    },
+    {
+      id: "dicebear",
+      label: "Flat faces",
+      hint: "DiceBear",
+      status: "pending",
+      credit: "dicebear/dicebear (MIT core)",
+      licence: "MIT core; each style carries its own licence (CC0, CC BY 4.0 or MIT)",
+      reason:
+        "Pending: per-style licence audit. A style ships only when its own licence is cleared.",
+    },
+    {
+      id: "avataaars",
+      label: "Avataaars",
+      hint: "cartoon face",
+      status: "pending",
+      credit: "fangpenlin/avataaars (MIT)",
+      licence: "MIT",
+      reason:
+        "Pending: the option tables and parts are being ported from React to the draw contract.",
+    },
+    {
+      id: "boring",
+      label: "Boring avatars",
+      hint: "geometric face",
+      status: "pending",
+      credit: "boringdesigners/boring-avatars (MIT)",
+      licence: "MIT",
+      reason: "Pending: porting the six variants into the draw contract.",
+    },
+    {
+      id: "beanheads",
+      label: "Beanheads",
+      hint: "cartoon head",
+      status: "pending",
+      credit: "RobertBroersma/beanheads (MIT, to confirm at its new home)",
+      licence: "MIT, to confirm",
+      reason: "Pending: licence file at the new home has to be read before it ships.",
+    },
+    {
+      id: "puffies",
+      label: "Puffies 3D",
+      hint: "three.js",
+      status: "pending",
+      credit: "nick-333ch/puffies (MIT)",
+      licence: "MIT; three.js is MIT and must be bundled locally",
+      reason:
+        "Pending: needs a WebGL renderer with three.js bundled locally so the page stays offline.",
+    },
+  ];
+
+  function wiredFamilies() {
+    return FAMILIES.filter(function (f) {
+      return f.status === "wired";
+    });
+  }
+
+  function familyById(id) {
+    for (var i = 0; i < FAMILIES.length; i++) if (FAMILIES[i].id === id) return FAMILIES[i];
+    return FAMILIES[0];
+  }
 
   var DEFAULT_CONFIG = {
     family: "blob",
@@ -192,7 +223,6 @@
       gazeX: 0,
       gazeY: 0,
       glow: 0.35,
-      flame: 1,
       sway: 0,
       aperture: 0,
       spin: 0,
@@ -208,14 +238,12 @@
     p.gazeX = 0.3 * sin(t, 0.47);
     p.gazeY = 0.16 * sin(t, 0.33, 1.2);
     p.sway = 1.6 * sin(t, 2.1);
-    p.flame = 1 + 0.08 * sin(t, 7.3) + 0.05 * sin(t, 11.7, 2);
 
     if (state === "listening") {
       p.eyeScale = 1.18;
       p.gazeY = -0.12 + 0.06 * sin(t, 0.9);
       p.breath = 1 + 0.03 * breathWave;
       p.glow = 0.45;
-      p.flame = 1.06 + 0.05 * sin(t, 5.2);
     } else if (state === "thinking") {
       p.gazeX = 0.55 * sin(t, 1.15);
       p.gazeY = -0.42 + 0.2 * sin(t, 0.85, 1.7);
@@ -229,25 +257,21 @@
       p.scan = (t * 0.45) % 1;
       p.aperture = 0.5 + 0.5 * sin(t, 4.4);
       p.glow = 0.55 + 0.25 * p.pulse;
-      p.flame = 1.1 + 0.1 * sin(t, 9.1);
     } else if (state === "done") {
       p.dy = -7 * Math.abs(sin(t, 2.6));
       p.eyeScale = 1.1;
       p.glow = 0.75;
-      p.flame = 1.2 + 0.1 * sin(t, 6);
     } else if (state === "error") {
       p.dx = 2.6 * sin(t, 34);
       p.tilt = 3 * sin(t, 21);
       p.eyeScale = 0.82;
       p.tint = 0.55 + 0.25 * sin(t, 8);
-      p.flame = 0.7 + 0.25 * Math.abs(sin(t, 13));
       p.glow = 0.3;
     } else if (state === "sleeping") {
       p.blink = 1;
       p.breath = 1 + 0.035 * sin(t, 0.8);
       p.eyeScale = 0.9;
       p.dy = 1.5 * sin(t, 0.8);
-      p.flame = 0.42 + 0.06 * sin(t, 2.4);
       p.glow = 0.22;
       p.sway = 0.8 * sin(t, 1.1);
     } else if (state === "celebrating") {
@@ -255,7 +279,6 @@
       p.dy = -9 * Math.abs(sin(t, 3.1));
       p.eyeScale = 1.15;
       p.glow = 0.9;
-      p.flame = 1.28 + 0.12 * sin(t, 10);
       p.breath = 1 + 0.04 * sin(t, 3.1);
     }
     if (look) {
@@ -508,29 +531,6 @@
     );
   }
 
-  function flame(cx, cy, scale, sway, pal, opacity) {
-    var g =
-      '<g transform="translate(' +
-      round(cx) +
-      "," +
-      round(cy) +
-      ") rotate(" +
-      round(sway) +
-      ") scale(" +
-      round(scale) +
-      ')">';
-    g +=
-      '<path d="M0 -46 C11 -28 16 -15 9 -4 C5 4 -5 4 -9 -4 C-16 -15 -11 -28 0 -46 Z" fill="' +
-      pal.accent +
-      '" opacity="' +
-      round(opacity == null ? 1 : opacity) +
-      '"/>';
-    g +=
-      '<path d="M0 -30 C6 -19 8 -11 4 -5 C2 -1 -2 -1 -4 -5 C-8 -11 -6 -19 0 -30 Z" fill="#FFFFFF" opacity="0.7"/>';
-    g += "</g>";
-    return g;
-  }
-
   function progressArc(p, pal, radius) {
     if (p.progress == null) return "";
     var c = 2 * Math.PI * radius;
@@ -631,263 +631,6 @@
         '" width="156" height="16" fill="url(#g-' +
         id +
         '-scan)" opacity="0.55"/>';
-    }
-    s += "</g>";
-    return s;
-  }
-
-  /* ------------------------------------------------------------------ *
-   * Family: lens
-   * ------------------------------------------------------------------ */
-
-  function drawLens(cfg, pal, p, id) {
-    var s = "";
-    var barrel;
-    if (cfg.shape === "zoom") {
-      barrel =
-        '<rect x="54" y="30" width="132" height="180" rx="62" fill="url(#g-' +
-        id +
-        '-body)" stroke="' +
-        pal.shade +
-        '" stroke-width="3"/>';
-    } else if (cfg.shape === "macro") {
-      barrel =
-        '<ellipse cx="120" cy="120" rx="94" ry="70" fill="url(#g-' +
-        id +
-        '-body)" stroke="' +
-        pal.shade +
-        '" stroke-width="3"/>';
-    } else {
-      barrel =
-        '<circle cx="120" cy="120" r="86" fill="url(#g-' +
-        id +
-        '-body)" stroke="' +
-        pal.shade +
-        '" stroke-width="3"/>';
-    }
-    s +=
-      '<ellipse cx="120" cy="' +
-      round(206 + p.dy) +
-      '" rx="54" ry="7" fill="' +
-      pal.shade +
-      '" opacity="0.25"/>';
-    s +=
-      '<g transform="translate(' +
-      round(120 + p.dx) +
-      "," +
-      round(120 + p.dy) +
-      ") rotate(" +
-      round(p.tilt + p.spin) +
-      ") scale(" +
-      round(p.breath) +
-      ') translate(-120,-120)">';
-    s += barrel;
-    /* knurled grip ticks */
-    var i;
-    for (i = 0; i < 24; i++) {
-      var a = (i / 24) * Math.PI * 2;
-      var r1 = 78;
-      var r2 = 84;
-      s +=
-        '<line x1="' +
-        round(120 + Math.cos(a) * r1) +
-        '" y1="' +
-        round(120 + Math.sin(a) * r1) +
-        '" x2="' +
-        round(120 + Math.cos(a) * r2) +
-        '" y2="' +
-        round(120 + Math.sin(a) * r2) +
-        '" stroke="' +
-        pal.shade +
-        '" stroke-width="2" opacity="0.7"/>';
-    }
-    /* focus ring */
-    s +=
-      '<circle cx="120" cy="120" r="70" fill="none" stroke="' +
-      pal.shade +
-      '" stroke-width="7" opacity="0.85"/>';
-    s +=
-      '<circle cx="120" cy="120" r="70" fill="none" stroke="#ffffff" stroke-opacity="0.18" stroke-width="2"/>';
-    /* front element */
-    s += '<circle cx="120" cy="120" r="58" fill="url(#g-' + id + '-glass)"/>';
-    /* aperture blades: six wedges rotating with the state */
-    var blades = 6;
-    var open = 0.42 + 0.28 * (1 - Math.abs(p.aperture - 0.5) * 2);
-    var rot = p.aperture * 26 - 13;
-    for (i = 0; i < blades; i++) {
-      var b = (i / blades) * Math.PI * 2 + (rot * Math.PI) / 180;
-      var x1 = 120 + Math.cos(b) * 56;
-      var y1 = 120 + Math.sin(b) * 56;
-      var x2 = 120 + Math.cos(b + Math.PI / 3) * 56;
-      var y2 = 120 + Math.sin(b + Math.PI / 3) * 56;
-      var xi = 120 + Math.cos(b + Math.PI / 3) * 56 * (1 - open);
-      var yi = 120 + Math.sin(b + Math.PI / 3) * 56 * (1 - open);
-      s +=
-        '<path d="M' +
-        round(x1) +
-        " " +
-        round(y1) +
-        " L" +
-        round(x2) +
-        " " +
-        round(y2) +
-        " L" +
-        round(xi) +
-        " " +
-        round(yi) +
-        ' Z" fill="' +
-        pal.shade +
-        '" opacity="0.55"/>';
-    }
-    s += '<circle cx="120" cy="120" r="34" fill="' + pal.shade + '" opacity="0.55"/>';
-    /* face on the glass */
-    s += eyes(cfg, pal, p, 104, 118, 136, 6.6);
-    s +=
-      '<ellipse cx="84" cy="84" rx="16" ry="9" fill="#ffffff" opacity="0.42" transform="rotate(-28 84 84)"/>';
-    s += '<circle cx="150" cy="152" r="4" fill="#ffffff" opacity="0.35"/>';
-    if (cfg.finish === "matte") {
-      s += '<circle cx="120" cy="120" r="86" fill="#ffffff" opacity="0.03"/>';
-    }
-    if (p.tint > 0) {
-      s +=
-        '<circle cx="120" cy="120" r="86" fill="#E24A3B" opacity="' + round(p.tint * 0.28) + '"/>';
-    }
-    if (p.scan >= 0) {
-      var sy = 34 + p.scan * 172;
-      s +=
-        '<rect x="40" y="' +
-        round(sy) +
-        '" width="160" height="14" fill="url(#g-' +
-        id +
-        '-scan)" opacity="0.6"/>';
-    }
-    s += "</g>";
-    return s;
-  }
-
-  /* ------------------------------------------------------------------ *
-   * Family: lamp
-   * ------------------------------------------------------------------ */
-
-  function drawLamp(cfg, pal, p, id) {
-    var s = "";
-    var glowY = cfg.shape === "diya" ? 128 : 74;
-    s +=
-      '<circle cx="120" cy="' +
-      round(glowY + p.dy) +
-      '" r="70" fill="url(#g-' +
-      id +
-      '-glow)" opacity="' +
-      round(0.55 + p.glow * 0.4) +
-      '"/>';
-    s += '<ellipse cx="120" cy="206" rx="56" ry="7" fill="' + pal.shade + '" opacity="0.25"/>';
-    s +=
-      '<g transform="translate(' +
-      round(120 + p.dx) +
-      "," +
-      round(p.dy) +
-      ") rotate(" +
-      round(p.tilt + p.spin * 0.6) +
-      ") scale(" +
-      round(p.breath) +
-      ') translate(-120,0)">';
-    if (cfg.shape === "deepam") {
-      s +=
-        '<path d="M84 206 L156 206 L146 190 L94 190 Z" fill="' +
-        pal.body +
-        '" stroke="' +
-        pal.shade +
-        '" stroke-width="2.5"/>';
-      s +=
-        '<rect x="113" y="132" width="14" height="60" fill="' +
-        pal.body +
-        '" stroke="' +
-        pal.shade +
-        '" stroke-width="2"/>';
-      s +=
-        '<ellipse cx="120" cy="132" rx="52" ry="13" fill="' +
-        pal.body +
-        '" stroke="' +
-        pal.shade +
-        '" stroke-width="2.5"/>';
-      s +=
-        '<path d="M68 132 C68 158 92 168 120 168 C148 168 172 158 172 132 Z" fill="' +
-        pal.body +
-        '" stroke="' +
-        pal.shade +
-        '" stroke-width="2.5"/>';
-      s += '<ellipse cx="120" cy="132" rx="52" ry="13" fill="' + pal.shade + '" opacity="0.35"/>';
-      s += flame(120, 132, p.flame, p.sway, pal, 1);
-      s += eyes(cfg, pal, p, 100, 146, 140, 5.4);
-    } else if (cfg.shape === "vilakku") {
-      s +=
-        '<path d="M78 206 L162 206 L150 192 L90 192 Z" fill="' +
-        pal.body +
-        '" stroke="' +
-        pal.shade +
-        '" stroke-width="2.5"/>';
-      s +=
-        '<ellipse cx="120" cy="176" rx="42" ry="10" fill="' +
-        pal.body +
-        '" stroke="' +
-        pal.shade +
-        '" stroke-width="2.5"/>';
-      s +=
-        '<rect x="115" y="150" width="10" height="28" fill="' +
-        pal.body +
-        '" stroke="' +
-        pal.shade +
-        '" stroke-width="2"/>';
-      s +=
-        '<ellipse cx="120" cy="148" rx="34" ry="9" fill="' +
-        pal.body +
-        '" stroke="' +
-        pal.shade +
-        '" stroke-width="2.5"/>';
-      s +=
-        '<path d="M92 148 C92 168 106 176 120 176 C134 176 148 168 148 148 Z" fill="' +
-        pal.body +
-        '" stroke="' +
-        pal.shade +
-        '" stroke-width="2.5"/>';
-      s += flame(120, 148, p.flame * 0.86, p.sway, pal, 1);
-      s += eyes(cfg, pal, p, 106, 158, 134, 4.6);
-      s += '<circle cx="86" cy="176" r="4" fill="' + pal.accent + '" opacity="0.8"/>';
-      s += '<circle cx="154" cy="176" r="4" fill="' + pal.accent + '" opacity="0.8"/>';
-    } else {
-      s +=
-        '<path d="M62 150 C62 188 90 200 120 200 C150 200 178 188 178 150 Z" fill="' +
-        pal.body +
-        '" stroke="' +
-        pal.shade +
-        '" stroke-width="2.5"/>';
-      s +=
-        '<ellipse cx="120" cy="150" rx="58" ry="14" fill="' +
-        pal.body +
-        '" stroke="' +
-        pal.shade +
-        '" stroke-width="2.5"/>';
-      s += '<ellipse cx="120" cy="150" rx="46" ry="10" fill="' + pal.shade + '" opacity="0.3"/>';
-      s += flame(120, 148, p.flame * 0.92, p.sway, pal, 1);
-      s += eyes(cfg, pal, p, 100, 168, 140, 5.6);
-    }
-    if (cfg.finish === "gloss") {
-      s +=
-        '<ellipse cx="92" cy="170" rx="14" ry="6" fill="#ffffff" opacity="0.25" transform="rotate(-12 92 170)"/>';
-    }
-    if (cfg.finish === "clay") {
-      s +=
-        '<path d="M76 190 q44 12 88 0" fill="none" stroke="' +
-        pal.shade +
-        '" stroke-width="2" opacity="0.5"/>';
-    }
-    if (cfg.finish === "glass") {
-      s +=
-        '<path d="M62 150 C62 188 90 200 120 200" fill="none" stroke="#ffffff" stroke-opacity="0.5" stroke-width="2"/>';
-    }
-    if (p.tint > 0) {
-      s +=
-        '<circle cx="120" cy="160" r="64" fill="#E24A3B" opacity="' + round(p.tint * 0.22) + '"/>';
     }
     s += "</g>";
     return s;
@@ -1073,9 +816,7 @@
     if (bg === "light") s += '<rect width="240" height="240" fill="#F7F4EE"/>';
     if (bg === "dark") s += '<rect width="240" height="240" fill="#0E1013"/>';
     s += stateBack(c, pal, p, t);
-    if (c.family === "lens") s += drawLens(c, pal, p, id);
-    else if (c.family === "lamp") s += drawLamp(c, pal, p, id);
-    else s += drawBlob(c, pal, p, id);
+    s += drawBlob(c, pal, p, id);
     s += progressArc(p, pal, 106);
     s += stateFront(c, pal, p, t);
     s += "</svg>";
@@ -1246,11 +987,8 @@
   var api = {
     version: "1.0.0",
     states: STATES,
-    families: [
-      { id: "blob", label: "Blob", hint: "neutral default" },
-      { id: "lens", label: "Lens", hint: "camera lens" },
-      { id: "lamp", label: "Lamp", hint: "oil lamp" },
-    ],
+    families: FAMILIES,
+    wired: wiredFamilies(),
     shapes: SHAPES,
     palettes: PALETTES,
     eyes: EYES,
@@ -1260,6 +998,7 @@
     frameSVG: frameSVG,
     svgToCanvas: svgToCanvas,
     normalise: normalise,
+    familyById: familyById,
     palette: palette,
     Blobsmith: Blobsmith,
   };
