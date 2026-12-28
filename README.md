@@ -35,16 +35,16 @@ The component is one file with no imports. It works from `file://` as well as ov
 ### Drive it from real work
 
 ```js
-const m = document.querySelector('kstudio-mascot');
+const m = document.querySelector("kstudio-mascot");
 
-m.setState('thinking'); // a model is loading
-m.setState('working'); // tiles are processing
+m.setState("thinking"); // a model is loading
+m.setState("working"); // tiles are processing
 m.setProgress(0.42); // 0..1, draws the arc
-m.setState('done'); // finished
-m.setState('error'); // failed
+m.setState("done"); // finished
+m.setState("error"); // failed
 m.poke(); // a little squish
 m.lookAt(0.5, -0.3); // hold the gaze (x, y in -1..1); lookAt(null) releases it
-m.setConfig({ family: 'lamp', shape: 'diya', color: 'brass' });
+m.setConfig({ family: "lamp", shape: "diya", color: "brass" });
 ```
 
 Events: `state`, `config` and `poke` (all bubble, so a parent can listen).
@@ -60,35 +60,35 @@ await m.toPNGBlob(512); // PNG blob with transparency
 
 ## States
 
-| State | What it does | When a lab should use it |
-| --- | --- | --- |
-| `idle` | breathing, slow blinks, gaze drifts | nothing running |
-| `listening` | eyes wide, leaning in, ripple ring | waiting for a file or a prompt |
-| `thinking` | orbiting dots, turning iris, tilted head | a model is loading or a request is in flight |
-| `working` | pulse, scan line, aperture breathing | processing; pair with `progress` |
-| `done` | bounce, sparkles, glow | finished |
-| `error` | shake, red edge, sputtering flame | failed; the log carries the reason |
-| `sleeping` | closed eyes, floating z, dim flame | parked or idle for a long time |
-| `celebrating` | spin, confetti | a milestone |
+| State         | What it does                             | When a lab should use it                     |
+| ------------- | ---------------------------------------- | -------------------------------------------- |
+| `idle`        | breathing, slow blinks, gaze drifts      | nothing running                              |
+| `listening`   | eyes wide, leaning in, ripple ring       | waiting for a file or a prompt               |
+| `thinking`    | orbiting dots, turning iris, tilted head | a model is loading or a request is in flight |
+| `working`     | pulse, scan line, aperture breathing     | processing; pair with `progress`             |
+| `done`        | bounce, sparkles, glow                   | finished                                     |
+| `error`       | shake, red edge, sputtering flame        | failed; the log carries the reason           |
+| `sleeping`    | closed eyes, floating z, dim flame       | parked or idle for a long time               |
+| `celebrating` | spin, confetti                           | a milestone                                  |
 
 ## Families and shapes
 
-| Family | Shapes | Notes |
-| --- | --- | --- |
-| `blob` | mochi, bean, pebble, cloud | neutral default, four finishes |
-| `lens` | prime, zoom, macro | camera lens: knurled grip, focus ring, six aperture blades that turn with the state |
-| `lamp` | diya, deepam, vilakku | oil lamp: the flame carries the state, from a steady flame to a sputter to a dim wick |
+| Family | Shapes                     | Notes                                                                                 |
+| ------ | -------------------------- | ------------------------------------------------------------------------------------- |
+| `blob` | mochi, bean, pebble, cloud | neutral default, four finishes                                                        |
+| `lens` | prime, zoom, macro         | camera lens: knurled grip, focus ring, six aperture blades that turn with the state   |
+| `lamp` | diya, deepam, vilakku      | oil lamp: the flame carries the state, from a steady flame to a sputter to a dim wick |
 
 Finishes: `matte`, `gloss`, `clay`, `glass`. Eyes: `dot`, `capsule`, `ring`.
 
 ## Export
 
-| Format | What you get |
-| --- | --- |
-| SVG | vector still of the current frame, any size |
-| PNG | transparent still at 128, 256, 512 or 1024 px |
-| GIF | 40 frames at 12.5 fps, 320 px, 3.2 s loop, transparent background |
-| WebM | 2.4 s at 24 fps, 400 px, recorded with `MediaRecorder`; it records the stage background you picked |
+| Format | What you get                                                                                       |
+| ------ | -------------------------------------------------------------------------------------------------- |
+| SVG    | vector still of the current frame, any size                                                        |
+| PNG    | transparent still at 128, 256, 512 or 1024 px                                                      |
+| GIF    | 40 frames at 12.5 fps, 320 px, 3.2 s loop, transparent background                                  |
+| WebM   | 2.4 s at 24 fps, 400 px, recorded with `MediaRecorder`; it records the stage background you picked |
 
 GIF is written by `src/gifenc.js`, our own GIF89a encoder (palette + LZW), so there is no
 encoder dependency and nothing to download at runtime.
