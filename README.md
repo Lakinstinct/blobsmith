@@ -4,7 +4,7 @@ An offline avatar maker that designs a small animated mascot for agent UIs, and 
 web component that puts the same mascot in any page. One HTML file, no CDN, no fonts, no
 network calls, no runtime dependencies.
 
-Live page: **https://kstudiolabs.pages.dev/mascot/**
+Live page: **https://kstudiomascot.pages.dev/** (the same page also answers at `/mascot/`)
 
 - Eight agent states, switchable from code: idle, listening, thinking, working, done, error, sleeping, celebrating
 - Three character families: a plain **blob** set (neutral default), a **lens** family for KStudio work, and an **oil lamp** family for the temple work
@@ -16,7 +16,7 @@ Live page: **https://kstudiolabs.pages.dev/mascot/**
 ## Use it in a page
 
 ```html
-<script src="https://kstudiolabs.pages.dev/mascot/mascot.js"></script>
+<script src="https://kstudiomascot.pages.dev/mascot.js"></script>
 
 <kstudio-mascot
   family="lens"
