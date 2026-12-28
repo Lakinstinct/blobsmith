@@ -626,7 +626,7 @@
       round(p.tilt) +
       ") scale(" +
       round(p.breath) +
-      ')">';
+      ') translate(-120,-120)">';
     var s = motion;
 
     if (cfg.shape === "beam") {
