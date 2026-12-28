@@ -1,0 +1,20 @@
+{
+  "name": "kstudio-mascot",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Offline avatar maker and drop-in <kstudio-mascot> web component: eight agent states, SVG/PNG/GIF/WebM export, no network.",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "lint": "oxlint .",
+    "fmt": "oxfmt .",
+    "fmt:check": "oxfmt --check .",
+    "test": "node --test test/*.test.js"
+  },
+  "devDependencies": {
+    "omggif": "^1.0.10",
+    "oxfmt": "^0.85.0",
+    "oxlint": "^1.100.0"
+  }
+}

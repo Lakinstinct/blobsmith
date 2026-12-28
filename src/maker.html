@@ -1,0 +1,544 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>KStudio Mascot - offline avatar maker</title>
+    <meta
+      name="description"
+      content="Design an animated mascot for your agent UIs and export it as SVG, PNG, GIF or WebM. One HTML file, no network, drop-in web component."
+    />
+    <style>
+      :root {
+        --bg: #0e1013;
+        --panel: #16191e;
+        --panel-2: #1d2128;
+        --line: #2a2f37;
+        --ink: #e9e6e0;
+        --muted: #9aa1ac;
+        --accent: #e8b65a;
+        --accent-2: #7fd4c1;
+        --danger: #e2695c;
+        --radius: 14px;
+        --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+      }
+      [data-theme="light"] {
+        --bg: #f6f3ec;
+        --panel: #ffffff;
+        --panel-2: #f1ece1;
+        --line: #ddd5c6;
+        --ink: #24211c;
+        --muted: #6b6459;
+        --accent: #b07c1f;
+        --accent-2: #1f7f6d;
+        --danger: #b23a2c;
+        --shadow: 0 10px 24px rgba(36, 33, 28, 0.12);
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font:
+          15px/1.5 ui-sans-serif,
+          system-ui,
+          -apple-system,
+          "Segoe UI",
+          Roboto,
+          sans-serif;
+      }
+      a {
+        color: var(--accent-2);
+      }
+      .wrap {
+        max-width: 1220px;
+        margin: 0 auto;
+        padding: 20px 20px 60px;
+      }
+      header.top {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        padding: 10px 0 22px;
+        flex-wrap: wrap;
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-weight: 650;
+        letter-spacing: 0.2px;
+      }
+      .brand .dot {
+        width: 26px;
+        height: 26px;
+        border-radius: 9px;
+        background: linear-gradient(140deg, var(--accent), var(--accent-2));
+      }
+      .brand small {
+        display: block;
+        font-weight: 400;
+        color: var(--muted);
+        font-size: 12px;
+        letter-spacing: 0.3px;
+      }
+      .grow {
+        flex: 1;
+      }
+      .pill,
+      button {
+        font: inherit;
+        color: var(--ink);
+        background: var(--panel);
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        padding: 8px 14px;
+        cursor: pointer;
+        transition:
+          border-color 0.15s ease,
+          background 0.15s ease,
+          transform 0.08s ease;
+      }
+      button:hover {
+        border-color: var(--accent);
+      }
+      button:active {
+        transform: translateY(1px);
+      }
+      button:focus-visible,
+      a:focus-visible {
+        outline: 2px solid var(--accent-2);
+        outline-offset: 2px;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: 290px minmax(320px, 1fr) 330px;
+        gap: 18px;
+        align-items: start;
+      }
+      @media (max-width: 1080px) {
+        .grid {
+          grid-template-columns: 1fr;
+        }
+      }
+      .card {
+        background: var(--panel);
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        padding: 16px;
+        box-shadow: var(--shadow);
+      }
+      .card + .card {
+        margin-top: 14px;
+      }
+      h2 {
+        font-size: 12px;
+        letter-spacing: 1.4px;
+        text-transform: uppercase;
+        color: var(--muted);
+        margin: 0 0 10px;
+        font-weight: 600;
+      }
+      .stage-card {
+        padding: 0;
+        overflow: hidden;
+      }
+      .stage {
+        position: relative;
+        display: grid;
+        place-items: center;
+        min-height: 420px;
+        padding: 18px;
+      }
+      .stage[data-bg="dark"] {
+        background: #0e1013;
+      }
+      .stage[data-bg="light"] {
+        background: #f7f4ee;
+      }
+      .stage[data-bg="none"] {
+        background-image:
+          linear-gradient(45deg, rgba(128, 128, 128, 0.16) 25%, transparent 25%),
+          linear-gradient(-45deg, rgba(128, 128, 128, 0.16) 25%, transparent 25%),
+          linear-gradient(45deg, transparent 75%, rgba(128, 128, 128, 0.16) 75%),
+          linear-gradient(-45deg, transparent 75%, rgba(128, 128, 128, 0.16) 75%);
+        background-size: 22px 22px;
+        background-position:
+          0 0,
+          0 11px,
+          11px -11px,
+          -11px 0;
+      }
+      .stage kstudio-mascot {
+        width: min(340px, 74vw);
+        height: min(340px, 74vw);
+        cursor: pointer;
+      }
+      .stage-meta {
+        display: flex;
+        gap: 10px;
+        align-items: center;
+        justify-content: space-between;
+        padding: 12px 16px;
+        border-top: 1px solid var(--line);
+        font-size: 13px;
+        color: var(--muted);
+        flex-wrap: wrap;
+      }
+      .stage-meta b {
+        color: var(--ink);
+        font-weight: 600;
+      }
+      .seg {
+        display: flex;
+        gap: 6px;
+        flex-wrap: wrap;
+      }
+      .seg button {
+        padding: 6px 11px;
+        font-size: 13px;
+        border-radius: 9px;
+      }
+      .seg button[aria-pressed="true"] {
+        background: var(--panel-2);
+        border-color: var(--accent);
+        color: var(--ink);
+        box-shadow: inset 0 0 0 1px var(--accent);
+      }
+      .swatches {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+      .swatches button {
+        width: 30px;
+        height: 30px;
+        padding: 0;
+        border-radius: 9px;
+        border: 2px solid transparent;
+        position: relative;
+      }
+      .swatches button[aria-pressed="true"] {
+        border-color: var(--accent);
+        box-shadow: 0 0 0 2px var(--panel);
+      }
+      .swatches button span {
+        position: absolute;
+        inset: 4px;
+        border-radius: 5px;
+      }
+      .states {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 6px;
+      }
+      .states button {
+        text-align: left;
+        padding: 7px 10px;
+        border-radius: 10px;
+        font-size: 13px;
+      }
+      .states button small {
+        display: block;
+        color: var(--muted);
+        font-size: 11px;
+      }
+      .row {
+        display: flex;
+        gap: 8px;
+        align-items: center;
+        flex-wrap: wrap;
+      }
+      .row + .row {
+        margin-top: 10px;
+      }
+      .range {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-size: 13px;
+        color: var(--muted);
+      }
+      input[type="range"] {
+        width: 100%;
+        accent-color: var(--accent);
+      }
+      .exports {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+      }
+      .exports button {
+        border-radius: 10px;
+        padding: 10px;
+        font-weight: 600;
+      }
+      .exports button b {
+        display: block;
+        font-size: 11px;
+        font-weight: 500;
+        color: var(--muted);
+      }
+      .status {
+        font-size: 12.5px;
+        color: var(--muted);
+        min-height: 18px;
+        margin-top: 10px;
+      }
+      .status.ok {
+        color: var(--accent-2);
+      }
+      .status.err {
+        color: var(--danger);
+      }
+      .gallery {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+        margin-top: 12px;
+      }
+      .shot {
+        background: var(--panel-2);
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        padding: 8px;
+        font-size: 11px;
+        color: var(--muted);
+        overflow: hidden;
+      }
+      .shot .thumb {
+        width: 100%;
+        aspect-ratio: 1;
+        border-radius: 7px;
+        background:
+          linear-gradient(45deg, rgba(128, 128, 128, 0.14) 25%, transparent 25%),
+          linear-gradient(-45deg, rgba(128, 128, 128, 0.14) 25%, transparent 25%),
+          linear-gradient(45deg, transparent 75%, rgba(128, 128, 128, 0.14) 75%),
+          linear-gradient(-45deg, transparent 75%, rgba(128, 128, 128, 0.14) 75%);
+        background-size: 14px 14px;
+        background-position:
+          0 0,
+          0 7px,
+          7px -7px,
+          -7px 0;
+        display: grid;
+        place-items: center;
+        overflow: hidden;
+      }
+      .shot img,
+      .shot video {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+      }
+      .shot b {
+        display: block;
+        color: var(--ink);
+        font-weight: 600;
+        margin-top: 6px;
+        font-size: 12px;
+      }
+      code,
+      pre {
+        font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+      }
+      pre.embed {
+        margin: 0;
+        background: var(--panel-2);
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        padding: 10px;
+        font-size: 11.5px;
+        color: var(--ink);
+        white-space: pre-wrap;
+        word-break: break-word;
+      }
+      .share {
+        display: flex;
+        gap: 8px;
+        margin-top: 8px;
+      }
+      .share input {
+        flex: 1;
+        min-width: 0;
+        background: var(--panel-2);
+        border: 1px solid var(--line);
+        color: var(--ink);
+        border-radius: 9px;
+        padding: 8px 10px;
+        font: inherit;
+        font-size: 12px;
+      }
+      footer {
+        margin-top: 26px;
+        color: var(--muted);
+        font-size: 12.5px;
+        display: flex;
+        gap: 16px;
+        flex-wrap: wrap;
+        align-items: center;
+      }
+      .kbd {
+        font-size: 11px;
+        border: 1px solid var(--line);
+        border-radius: 5px;
+        padding: 1px 5px;
+        color: var(--muted);
+      }
+      .note {
+        font-size: 12px;
+        color: var(--muted);
+        margin: 6px 0 0;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <header class="top">
+        <div class="brand">
+          <span class="dot" aria-hidden="true"></span>
+          <span>KStudio Mascot<small>offline avatar maker and web component</small></span>
+        </div>
+        <div class="grow"></div>
+        <button id="simulate" title="Drive the states from code: idle to done">
+          Simulate a job
+        </button>
+        <button id="theme-toggle" title="Light or dark">Light / dark</button>
+      </header>
+
+      <div class="grid">
+        <section>
+          <div class="card">
+            <h2>Family</h2>
+            <div class="seg" id="family-tabs" role="group" aria-label="Family"></div>
+
+            <h2 style="margin-top: 16px">Shape</h2>
+            <div class="seg" id="shapes" role="group" aria-label="Shape"></div>
+
+            <h2 style="margin-top: 16px">Colour</h2>
+            <div class="swatches" id="swatches" role="group" aria-label="Colour"></div>
+
+            <h2 style="margin-top: 16px">Eyes</h2>
+            <div class="seg" id="eyes" role="group" aria-label="Eyes"></div>
+
+            <h2 style="margin-top: 16px">Finish</h2>
+            <div class="seg" id="finishes" role="group" aria-label="Finish"></div>
+
+            <div class="row" style="margin-top: 18px">
+              <button id="randomize">Randomize</button>
+              <button id="reset">Reset</button>
+            </div>
+          </div>
+
+          <div class="card">
+            <h2>State</h2>
+            <div class="states" id="states" role="group" aria-label="Agent state"></div>
+            <div class="range" style="margin-top: 14px">
+              <label for="progress" style="white-space: nowrap">Progress</label>
+              <input id="progress" type="range" min="0" max="100" value="0" />
+              <output id="progress-out">off</output>
+            </div>
+            <p class="note">
+              Set a progress value to draw the arc around the mascot. The labs drive this from real
+              job progress: <code>mascot.setProgress(0.42)</code>.
+            </p>
+          </div>
+        </section>
+
+        <section>
+          <div class="card stage-card">
+            <div class="stage" id="stage" data-bg="dark">
+              <kstudio-mascot
+                id="mascot"
+                family="blob"
+                shape="mochi"
+                color="cream"
+                eyes="dot"
+                finish="matte"
+                state="idle"
+              ></kstudio-mascot>
+            </div>
+            <div class="stage-meta">
+              <span
+                >Click the mascot to poke it. Drag it with your eyes: it follows the pointer.</span
+              >
+              <span id="stage-label"><b>Blob</b> / mochi / idle</span>
+            </div>
+          </div>
+
+          <div class="card">
+            <h2>Stage background</h2>
+            <div class="seg" id="stage-bg" role="group" aria-label="Stage background">
+              <button data-bg="dark" aria-pressed="true">Dark</button>
+              <button data-bg="light" aria-pressed="false">Light</button>
+              <button data-bg="none" aria-pressed="false">Transparent</button>
+            </div>
+            <h2 style="margin-top: 16px">Share this design</h2>
+            <div class="share">
+              <input id="share-input" readonly aria-label="Share link" />
+              <button id="copy-link">Copy link</button>
+            </div>
+            <p class="note">
+              Every design lives in the URL hash, so the link opens exactly this mascot.
+            </p>
+            <h2 style="margin-top: 16px">Embed</h2>
+            <pre class="embed" id="embed"></pre>
+            <div class="row" style="margin-top: 8px">
+              <button id="copy-embed">Copy embed code</button>
+              <button id="copy-js">Copy drive-from-code</button>
+            </div>
+          </div>
+        </section>
+
+        <section>
+          <div class="card">
+            <h2>Export</h2>
+            <div class="row">
+              <label for="size" style="font-size: 13px; color: var(--muted)">Size</label>
+              <select id="size" class="pill" style="padding: 6px 10px">
+                <option value="128">128 px</option>
+                <option value="256">256 px</option>
+                <option value="512" selected>512 px</option>
+                <option value="1024">1024 px</option>
+              </select>
+            </div>
+            <div class="exports" style="margin-top: 12px">
+              <button id="exp-svg">SVG<b>vector, any size</b></button>
+              <button id="exp-png">PNG<b>transparent still</b></button>
+              <button id="exp-gif">GIF<b>3.2 s loop</b></button>
+              <button id="exp-webm">WebM<b>2.4 s video</b></button>
+            </div>
+            <div class="status" id="status" role="status" aria-live="polite">Ready.</div>
+            <div class="gallery" id="gallery"></div>
+            <p class="note">
+              GIF and PNG keep transparency. WebM records the stage background you picked, so choose
+              Dark or Light for a clean video.
+            </p>
+          </div>
+
+          <div class="card">
+            <h2>What the states mean</h2>
+            <div id="state-notes" style="font-size: 13px; color: var(--muted)"></div>
+          </div>
+        </section>
+      </div>
+
+      <footer>
+        <span>KStudio Mascot 1.0.0 - MIT - built by KStudio Labs</span>
+        <a href="https://github.com/Lakinstinct/kstudio-mascot">Source on GitHub</a>
+        <span>Offline: no CDN, no fonts, no network calls.</span>
+        <span
+          >Credits: inspired by Blob Atelier (MIT, victoriawu-77); art, geometry, states and code
+          here are our own.</span
+        >
+      </footer>
+    </div>
+
+    <!--INLINE:gifenc-->
+    <!--INLINE:mascot-->
+    <!--INLINE:app-->
+  </body>
+</html>

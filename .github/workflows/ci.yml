@@ -1,0 +1,33 @@
+name: ci
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  lint-build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: oxlint (oxc)
+        run: npx oxlint .
+      - name: oxfmt check (oxc)
+        run: npx oxfmt --check .
+      - name: build one-file page
+        run: node build.mjs
+      - name: tests
+        run: node --test test/*.test.js
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dist
+          path: dist/
+          retention-days: 14
