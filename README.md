@@ -7,7 +7,7 @@ network calls, no runtime dependencies.
 Live page: **https://blobsmith.pages.dev/** (the same page also answers at `/mascot/`)
 
 - Eight agent states, switchable from code: idle, listening, thinking, working, done, error, sleeping, celebrating
-- Three character families: a plain **blob** set (neutral default), a **lens** family for camera and imaging tools, and an **oil lamp** family for quiet, warm work
+- Families come from open-source repos, each with its own credit and licence. The **blob** family (Blob Atelier, MIT) is wired; DiceBear, Avataaars, Boring avatars, Beanheads and Puffies are listed on the page as pending with the reason
 - Export to SVG, PNG with transparency, GIF (3.2 s loop, transparent) and WebM
 - Every design is a link: the whole config lives in the URL hash
 - Randomize only walks a curated list, so it never lands on a combination that looks wrong
@@ -19,9 +19,9 @@ Live page: **https://blobsmith.pages.dev/** (the same page also answers at `/mas
 <script src="https://blobsmith.pages.dev/mascot.js"></script>
 
 <blobsmith-mascot
-  family="lens"
-  shape="prime"
-  color="graphite"
+  family="blob"
+  shape="mochi"
+  color="mint"
   eyes="ring"
   finish="gloss"
   state="working"
@@ -44,7 +44,7 @@ m.setState("done"); // finished
 m.setState("error"); // failed
 m.poke(); // a little squish
 m.lookAt(0.5, -0.3); // hold the gaze (x, y in -1..1); lookAt(null) releases it
-m.setConfig({ family: "lamp", shape: "diya", color: "brass" });
+m.setConfig({ shape: "bean", color: "mint", finish: "clay" });
 ```
 
 Events: `state`, `config` and `poke` (all bubble, so a parent can listen).
@@ -73,11 +73,14 @@ await m.toPNGBlob(512); // PNG blob with transparency
 
 ## Families and shapes
 
-| Family | Shapes                     | Notes                                                                                 |
-| ------ | -------------------------- | ------------------------------------------------------------------------------------- |
-| `blob` | mochi, bean, pebble, cloud | neutral default, four finishes                                                        |
-| `lens` | prime, zoom, macro         | camera lens: knurled grip, focus ring, six aperture blades that turn with the state   |
-| `lamp` | diya, deepam, vilakku      | oil lamp: the flame carries the state, from a steady flame to a sputter to a dim wick |
+| Family                | Shapes                     | Licence and credit                                                      | State                   |
+| --------------------- | -------------------------- | ----------------------------------------------------------------------- | ----------------------- |
+| `blob`                | mochi, bean, pebble, cloud | MIT, from [Blob Atelier](https://github.com/victoriawu-77/blob-atelier) | wired                   |
+| flat faces (DiceBear) | pending                    | MIT core, per-style licences                                            | pending: audit          |
+| avataaars             | pending                    | MIT                                                                     | pending: port           |
+| boring avatars        | pending                    | MIT                                                                     | pending: port           |
+| beanheads             | pending                    | MIT, to confirm                                                         | pending: licence read   |
+| puffies 3D            | pending                    | MIT, three.js bundled locally                                           | pending: WebGL renderer |
 
 Finishes: `matte`, `gloss`, `clay`, `glass`. Eyes: `dot`, `capsule`, `ring`.
 
@@ -96,7 +99,7 @@ encoder dependency and nothing to download at runtime.
 ## Share links
 
 The hash holds the whole design, for example
-`#f=lens&s=prime&c=graphite&e=ring&k=gloss&st=working&p=42`. Copy the link and the mascot
+`#f=blob&s=mochi&c=mint&e=dot&k=clay&st=working&p=42`. Copy the link and the mascot
 opens exactly as designed. `bg=light` also carries the stage background.
 
 ## Offline guarantee
